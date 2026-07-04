@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snapture - Photography Studio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Impact', 'Arial Black', sans-serif;
+            overflow-x: hidden;
+            background: white;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-family: Arial, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-btn {
+            background: #2b2b2b;
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-btn i {
+            background: #ff6347;
+            padding: 8px;
+            border-radius: 50%;
+            font-size: 10px;
+        }
+
+        .explore-btn {
+            background: #ff6347;
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-left: 15px;
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 70px;
+            display: grid;
+            grid-template-columns: 60px 1fr 350px;
+            gap: 0;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar */
+        .left-sidebar {
+            background: #f8f4ed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .sidebar-text {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .sidebar-dots {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #ff6347;
+        }
+
+        .sidebar-icon {
+            margin-top: auto;
+            color: #ff6347;
+            font-size: 20px;
+        }
+
+        /* Center Content */
+        .center-content {
+            padding: 60px 80px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 550px;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-title {
+            font-size: 68px;
+            line-height: 0.95;
+            margin-bottom: 25px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        .get-touch-btn {
+            background: #ff6347;
+            color: white;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: fit-content;
+            text-transform: uppercase;
+            font-family: Arial, sans-serif;
+        }
+
+        .about-mini {
+            margin-top: 80px;
+        }
+
+        .about-mini h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .about-mini p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        .about-image-section {
+            display: flex;
+            gap: 40px;
+            margin-top: 60px;
+            align-items: flex-start;
+        }
+
+        .about-image-section img {
+            width: 280px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* Photography Section */
+        .photo-section {
+            margin: 100px 0;
+        }
+
+        .section-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #999;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .frame-icon {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .frame-icon i {
+            font-size: 32px;
+            color: #ff6347;
+        }
+
+        .frame-icon span {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .exhibitions-link {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .photo-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 60px;
+        }
+
+        .photo-title {
+            font-size: 46px;
+            line-height: 1.15;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .photo-icons {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .icon-item {
+            text-align: center;
+        }
+
+        .icon-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .icon-item p {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        /* Legacy Section */
+        .legacy-section {
+            background: #e8dcc4;
+            padding: 80px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin: 80px 0;
+        }
+
+        .legacy-title {
+            font-size: 42px;
+            line-height: 1.1;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .legacy-image {
+            text-align: center;
+        }
+
+        .legacy-image img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .legacy-text p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .legacy-text a {
+            text-decoration: underline;
+            color: #333;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* Moments Section */
+        .moments-section {
+            background: #e8dcc4;
+            padding: 80px;
+            border-radius: 8px;
+            margin: 80px 0;
+        }
+
+        .moments-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .moments-title {
+            font-size: 56px;
+            line-height: 1;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .moments-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .moments-bottom {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .moment-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .moment-card h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .moment-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        .trust-badge {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .trust-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .trust-header img {
+            width: 45px !important;
+            height: 45px !important;
+            border-radius: 50%;
+        }
+
+        .trust-count {
+            background: #ff6347;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .gallery-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .gallery-card-content {
+            padding: 25px;
+        }
+
+        .gallery-card h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .gallery-card p {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        .explore-link {
+            background: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: inline-block;
+            font-family: Arial, sans-serif;
+        }
+
+        .book-link {
+            background: white;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 2px solid #333;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Event Banner */
+        .event-banner {
+            background: #e8dcc4;
+            padding: 40px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 40px;
+            align-items: center;
+            margin: 80px 0;
+        }
+
+        .event-banner img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .event-banner h3 {
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: 900;
+            line-height: 1.3;
+        }
+
+        .event-banner p {
+            font-size: 13px;
+            color: #666;
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+
+        /* Categories */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 60px 0;
+        }
+
+        .category-card {
+            position: relative;
+            height: 320px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 0.5px;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            background: #f8f4ed;
+            padding: 40px 30px;
+        }
+
+        .sidebar-title {
+            font-size: 32px;
+            line-height: 1.1;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar-card h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .sidebar-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .stats-badge {
+            background: #90ee90;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 16px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .stats-badge small {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .wedding-card {
+            margin-top: 25px;
+        }
+
+        .wedding-card p {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+            font-family: Arial, sans-serif;
+            line-height: 1.4;
+        }
+
+        .wedding-card strong {
+            font-size: 11px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 80px 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 22px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .footer-email {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-book-btn {
+            background: white;
+            color: #333;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: Arial, sans-serif;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 18px;
+        }
+
+        .footer-section h4 {
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-section p {
+            color: #999;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+            line-height: 1.8;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #666;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-bottom a {
+            color: #666;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .right-sidebar {
+                display: none;
+            }
+            
+            .left-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">SNAPTURE.</div>
+        <ul class="nav-links">
+            <li><a href="#about">ABOUT</a></li>
+            <li><a href="#photography">PHOTOGRAPHY</a></li>
+            <li><a href="#event">EVENT</a></li>
+            <li><a href="#exhibition">EXHIBITION</a></li>
+            <li><a href="#newsletter">NEWSLETTER</a></li>
+            <li><a href="#contact" class="contact-btn">Contact <i class="fas fa-paper-plane"></i></a></li>
+            <li><a href="#" class="explore-btn">Explore our blog</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <span class="sidebar-text">// SNAPTURE</span>
+            <div class="sidebar-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+            <i class="fas fa-pencil-alt sidebar-icon"></i>
+        </div>
+
+        <!-- Center Content -->
+        <div class="center-content">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=800&q=80" alt="Photographer in mountains">
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">EXPRESSING EMOTIONS CAPTURING SOULS</h1>
+                    <p class="hero-subtitle">Every frame tells a story, feeling,<br>moments that live forever.</p>
+                    <button class="get-touch-btn">Get In Touch</button>
+                    
+                    <div class="about-mini">
+                        <h3>ABOUT US</h3>
+                        <p>Here passion meets precision, &<br>creativity; captures the timeless<br>memories in every frame.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-image-section">
+                <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=400&q=80" alt="Photographer">
+            </div>
+
+            <!-- Photography Section -->
+            <div class="photo-section" id="photography">
+                <div class="section-label">// SNAPTURE</div>
+                <div class="section-header">
+                    <div class="frame-icon">
+                        <i class="fas fa-image"></i>
+                        <span>PANAMA STORY</span>
+                    </div>
+                    <a href="#" class="exhibitions-link">EXHIBITIONS</a>
+                </div>
+                
+                <div class="photo-content">
+                    <div>
+                        <h2 class="photo-title">ONE CLICK AT A TIME, WE FRAME YOUR WORLD. HERE OUR IMAGINATION MEETS YOUR REALITY — YOUR VISION IS OUR FOCUS.</h2>
+                    </div>
+                    <div class="photo-icons">
+                        <div class="icon-item">
+                            <img src="https://images.unsplash.com/photo-1495121605193-b116b5b9c5fe?w=150&q=80" alt="Camera">
+                        </div>
+                        <div class="icon-item">
+                            <img src="https://images.unsplash.com/photo-1519638399535-1b036603ac77?w=150&q=80" alt="Bird">
+                            <p>BREATHING LIFE IN<br>EVERY FRAME</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legacy Section -->
+            <div class="legacy-section">
+                <div>
+                    <h2 class="legacy-title">HARNESSING LIGHT, CAPTURE LEGACY</h2>
+                </div>
+                <div class="legacy-image">
+                    <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=300&q=80" alt="Studio light">
+                </div>
+                <div class="legacy-text">
+                    <p>We believe photography<br>is more than just taking<br>pictures.</p>
+                    <a href="#">See Our Projects</a>
+                </div>
+            </div>
+
+            <!-- Moments Section -->
+            <div class="moments-section">
+                <div class="moments-grid">
+                    <div>
+                        <h2 class="moments-title">CAPTURING YOUR MOMENTS</h2>
+                    </div>
+                    <div class="moments-image">
+                        <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=600&q=80" alt="Portrait">
+                    </div>
+                </div>
+
+                <div class="moments-bottom">
+                    <div class="moment-card">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&q=80" alt="Camera gear">
+                        <h4>ELEVATING MOMENTS TO MASTERPIECES</h4>
+                    </div>
+                    <div class="moment-card">
+                        <p style="margin-bottom: 20px;">Your memories that<br>will last a lifetime</p>
+                        <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=400&q=80" alt="Camera tripod">
+                    </div>
+                    <div class="trust-badge">
+                        <div class="trust-header">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&q=80" alt="Person">
+                            <div class="trust-count">4K+</div>
+                        </div>
+                        <h4>TRUSTED BY OUR PHOTO GEEKS</h4>
+                        <p>At Snapture, photography isn't just our passion it's our purpose.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=500&q=80" alt="Desert">
+                    <div class="gallery-card-content">
+                        <h3>VISUAL STORIES FROM THE NATURE</h3>
+                        <a href="#" class="explore-link">Explore Now</a>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80" alt="House">
+                    <div class="gallery-card-content">
+                        <h3>OUTDOOR AND REAL ESTATE SHOTS</h3>
+                        <a href="#" class="explore-link">Book Now</a>
+                    </div>
+                </div>
+
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Mountains">
+                    <div class="gallery-card-content">
+                        <h3>WILD SPACES FROM A NEW ANGLE</h3>
+                        <a href="#" class="explore-link">Explore Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Banner -->
+            <div class="event-banner">
+                <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=200&q=80" alt="Camera">
+                <div>
+                    <h3>A CASUAL PORTRAIT SHOOT OR AN ALL-DAY EVENT SNAPTURE IS HERE TO CAPTURE IT PERFECTLY.</h3>
+                </div>
+                <div>
+                    <p>Your moments are too special to slip away. We capture the magic—honest, beautiful, and uniquely yours.</p>
+                    <a href="#" class="explore-link" style="margin-top: 15px;">Explore Now</a>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories-grid">
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&q=80" alt="Portrait">
+                    <div class="category-label">#PORTRAIT PHOTOGRAPHY</div>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Product">
+                    <div class="category-label">#PRODUCT PHOTOGRAPHY</div>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=400&q=80" alt="Wildlife">
+                    <div class="category-label">#WILDLIFE PHOTOGRAPHY</div>
+                </div>
+
+                <div class="category-card">
+                    <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=400&q=80" alt="Cinema">
+                    <div class="category-label">#CINEMATOGRAPHY</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <h2 class="sidebar-title">ELEVATING MOMENTS INTO MASTERPIECE</h2>
+            
+            <div class="sidebar-card">
+                <h4>CAPTURE YOUR MOMENT</h4>
+                <img src="https://images.unsplash.com/photo-1502982899975-c079c12b5f8c?w=400&q=80" alt="Photographer">
+                <div class="stats-badge">2.6K<br><small>Events Managed</small></div>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>THE ART OF CAPTURING NATURAL BEAUTY</h4>
+                <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400&q=80" alt="Flowers">
+                <p style="font-size: 11px; color: #666; font-family: Arial; margin-bottom: 12px;">Portrait shoot at one of day event Bangkok</p>
+                <a href="#" class="explore-link">Explore Now</a>
+            </div>
+
+            <div class="sidebar-card wedding-card">
+                <h4>CREATING // MEMORIES</h4>
+                <p style="font-size: 11px; color: #666; margin-bottom: 10px;">26/07/2025</p>
+                <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&q=80" alt="Wedding">
+                <strong>CASUAL PORTRAIT SHOOT OR ALL DAY EVENT SNAPTURE WILL CAPTURE IT PERFECTLY.</strong>
+                <a href="#" class="book-link"><i class="fas fa-calendar"></i> Book for An Event</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">SNAPTURE.</div>
+                <p class="footer-email">hello@snapture.com</p>
+                <a href="#" class="footer-book-btn"><i class="fas fa-calendar"></i> Book for An Event</a>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Portfolio</h4>
+                <ul>
+                    <li><a href="#">Cinematography</a></li>
+                    <li><a href="#">Photography</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Our Services</h4>
+                <ul>
+                    <li><a href="#">Tips & Tricks</a></li>
+                </ul>
+                <h4 style="margin-top: 40px;">Awards</h4>
+            </div>
+
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>7226 W. Newport, USA<br><br>800 4560 7890</p>
+                <h4 style="margin-top: 40px;">Head Office</h4>
+                <p>7226 W. Newport, USA</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>
+                <a href="#">Terms</a> | <a href="#">Privacy Policy</a>
+            </div>
+            <div>
+                Designed by Rajib Studio
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Sidebar dots navigation
+        const dots = document.querySelectorAll('.dot');
+        const sections = document.querySelectorAll('.hero-section, .photo-section, .legacy-section, .moments-section');
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                dots.forEach(d => d.classList.remove('active'));
+                dot.classList.add('active');
+                if (sections[index]) {
+                    sections[index].scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Update active dot on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach((section, index) => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = index;
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === current) {
+                    dot.classList.add('active');
+                }
+            });
+        });
+
+        // Image hover effects
+        document.querySelectorAll('.category-card, .gallery-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                const img = this.querySelector('img');
+                if (img) {
+                    img.style.transform = 'scale(1.1)';
+                    img.style.transition = 'transform 0.5s ease';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                const img = this.querySelector('img');
+                if (img) {
+                    img.style.transform = 'scale(1)';
+                }
+            });
+        });
+
+        // Button hover effects
+        document.querySelectorAll('button, .get-touch-btn, .explore-link, .book-link, .footer-book-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Fade in elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.gallery-card, .category-card, .sidebar-card, .moment-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const statsElement = document.querySelector('.stats-badge');
+        let hasAnimated = false;
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    hasAnimated = true;
+                    let count = 0;
+                    const target = 2.6;
+                    const increment = target / 60;
+                    
+                    const counter = setInterval(() => {
+                        count += increment;
+                        if (count >= target) {
+                            statsElement.innerHTML = '2.6K<br><small>Events Managed</small>';
+                            clearInterval(counter);
+                        } else {
+                            statsElement.innerHTML = count.toFixed(1) + 'K<br><small>Events Managed</small>';
+                        }
+                    }, 25);
+                }
+            });
+        });
+
+        if (statsElement) {
+            statsObserver.observe(statsElement);
+        }
+
+        // Parallax effect for hero image
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImage = document.querySelector('.hero-image img');
+            if (heroImage && scrolled < 800) {
+                heroImage.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Mobile menu toggle
+        if (window.innerWidth <= 1200) {
+            const nav = document.querySelector('nav');
+            const navLinks = document.querySelector('.nav-links');
+            
+            const menuBtn = document.createElement('button');
+            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            menuBtn.style.cssText = 'background: none; border: none; font-size: 24px; cursor: pointer; color: #333;';
+            
+            nav.appendChild(menuBtn);
+            navLinks.style.display = 'none';
+            
+            menuBtn.addEventListener('click', () => {
+                if (navLinks.style.display === 'none' || navLinks.style.display === '') {
+                    navLinks.style.display = 'flex';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '70px';
+                    navLinks.style.right = '20px';
+                    navLinks.style.background = 'white';
+                    navLinks.style.padding = '20px';
+                    navLinks.style.borderRadius = '8px';
+                    navLinks.style.boxShadow = '0 4px 20px rgba(0,0,0,0.15)';
+                    navLinks.style.zIndex = '1000';
+                } else {
+                    navLinks.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html></stdio.h>

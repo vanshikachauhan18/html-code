@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Navbar Design</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b2b43;
+    padding: 10px 20px;
+}
+
+
+.logo {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+.menu {
+    display: flex;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+}
+
+.menu a:hover {
+    background-color: #0b86d8;
+}
+
+
+.search-box {
+    display: flex;
+}
+
+.search-box input {
+    padding: 5px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    background: #00bcd4;
+    border: none;
+    padding: 6px 10px;
+    color: white;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #0097a7;
+}
+</style>
+
+</head>
+<body>
+
+<div class="navbar">
+
+    <div class="logo">MyLogo</div>
+
+    <div class="menu">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Contact</a>
+    </div>
+    
+
+
+    <div class="search-box">
+        <input type="text" placeholder="Search...">
+        <button>Search</button>
+    </div>
+
+</div>
+
+</body>
+</html>
