@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-Do List</title>
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+  }
+
+  .app {
+    background: #fff;
+    width: 380px;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 10px 16px;
+    background: #6a11cb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  button:hover {
+    background: #520ea8;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+  }
+
+  li.done span {
+    text-decoration: line-through;
+    color: #999;
+  }
+
+  li span {
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .delete-btn {
+    background: transparent;
+    color: #e74c3c;
+    font-weight: bold;
+    padding: 4px 8px;
+  }
+
+  .delete-btn:hover {
+    background: #fdecea;
+  }
+
+  .empty {
+    text-align: center;
+    color: #999;
+    padding: 20px 0;
+  }
+</style>
+</head>
+<body>
+
+  <div class="app">
+    <h1>My To-Do List</h1>
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add a new task...">
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let tasks = [];
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const text = input.value.trim();
+      if (text === "") return;
+
+      tasks.push({ text: text, done: false });
+      input.value = "";
+      renderTasks();
+    }
+
+    function toggleTask(index) {
+      tasks[index].done = !tasks[index].done;
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = "";
+
+      if (tasks.length === 0) {
+        list.innerHTML = '<li class="empty">No tasks yet. Add one above!</li>';
+        return;
+      }
+
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        if (task.done) li.classList.add('done');
+
+        li.innerHTML = `
+          <span onclick="toggleTask(${index})">${task.text}</span>
+          <button class="delete-btn" onclick="deleteTask(${index})">✕</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    // Allow pressing Enter to add task
+    document.getElementById('taskInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') addTask();
+    });
+
+    renderTasks();
+  </script>
+
+</body>
+</html>
